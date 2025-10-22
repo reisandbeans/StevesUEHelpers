@@ -116,19 +116,19 @@ void UTypewriterTextWidget::PlayNextLinePart(float Speed)
 		bHasMoreLineParts = false;
 		bHasFinishedPlaying = false;
 
-		if (bFirstPlayLine)
-		{
-			// Delay the very first PlayLine after construction, CalculateWrappedString is not reliable until a couple
-			// of UI geometry updates. At first the geometry is 0, then it's just wrong, and then finally it settles.
-			FTimerHandle TempHandle;
-			FTimerDelegate DelayDelegate;
-			DelayDelegate.BindUObject(this, &ThisClass::StartPlayLine);
-			TimerManager.SetTimer(TempHandle, DelayDelegate, 0.2f, false);
-		}
-		else
-		{
-			StartPlayLine();
-		}
+		// if (bFirstPlayLine)
+		// {
+		// 	// Delay the very first PlayLine after construction, CalculateWrappedString is not reliable until a couple
+		// 	// of UI geometry updates. At first the geometry is 0, then it's just wrong, and then finally it settles.
+		// 	FTimerHandle TempHandle;
+		// 	FTimerDelegate DelayDelegate;
+		// 	DelayDelegate.BindUObject(this, &ThisClass::StartPlayLine);
+		// 	TimerManager.SetTimer(TempHandle, DelayDelegate, 0.2f, false);
+		// }
+		// else
+		// {
+		StartPlayLine();
+		// }
 	}
 }
 
@@ -303,7 +303,8 @@ void UTypewriterTextWidget::CalculateWrappedString(const FString& CurrentLineStr
 		TSharedPtr<FRichTextLayoutMarshaller> Marshaller = LineText->GetTextMarshaller();
 
 		const FGeometry& TextBoxGeometry = LineText->GetCachedGeometry();
-		const FVector2D TextBoxSize = TextBoxGeometry.GetLocalSize();
+		// const FVector2D TextBoxSize = TextBoxGeometry.GetLocalSize();
+		const FVector2D TextBoxSize = Container ? Container->GetDesiredSize() : TextBoxGeometry.GetLocalSize();
 
 		Layout->ClearLines();
 		Layout->SetWrappingWidth(TextBoxSize.X);

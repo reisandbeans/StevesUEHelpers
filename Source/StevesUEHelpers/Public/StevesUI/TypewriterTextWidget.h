@@ -71,6 +71,9 @@ public:
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
 	URichTextBlockForTypewriter* LineText;
 
+	UPROPERTY(BlueprintReadWrite)
+	TObjectPtr<UWidget> Container;
+
 	/// The amount of time between printing individual letters (for the "typewriter" effect).
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Typewriter")
 	float LetterPlayTime = 0.025f;
