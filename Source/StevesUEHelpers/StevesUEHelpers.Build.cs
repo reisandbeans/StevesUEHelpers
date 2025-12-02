@@ -21,6 +21,7 @@ public class StevesUEHelpers : ModuleRules
 		PublicDependencyModuleNames.AddRange(
 			new string[]
 			{
+				"ChaosCore",
 				"Core",
 				"CoreUObject",
 				"Engine",
