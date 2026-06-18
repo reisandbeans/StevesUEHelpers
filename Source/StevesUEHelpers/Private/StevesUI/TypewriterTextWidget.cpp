@@ -1,7 +1,7 @@
 ﻿// Original Copyright (c) Sam Bloomberg https://github.com/redxdev/UnrealRichTextDialogueBox (MIT License)
 
 #include "StevesUI/TypewriterTextWidget.h"
-#include "Engine/Font.h"
+#include "Internationalization/TextChar.h"
 #include "Styling/SlateStyle.h"
 #include "Widgets/Text/SRichTextBlock.h"
 
@@ -255,7 +255,7 @@ int UTypewriterTextWidget::FindLastTerminator(const FString& CurrentLineString, 
 		return TerminatorIndex;
 	}
 
-	TerminatorIndex = CurrentLineString.FindLastCharByPredicate(FText::IsWhitespace, Count);
+	TerminatorIndex = CurrentLineString.FindLastCharByPredicate(FTextChar::IsWhitespace, Count);
 	if (TerminatorIndex != INDEX_NONE)
 	{
 		return TerminatorIndex;
@@ -431,7 +431,7 @@ FString UTypewriterTextWidget::CalculateSegments(FString* OutCurrentRunName)
 				if (LettersLeft < Segment.Text.Len())
 				{
 					if (!IsSentenceTerminator(Segment.Text[LettersLeft]) &&
-						(!bPauseOnlyIfWhitespaceFollowsSentenceTerminator || FText::IsWhitespace(Segment.Text[LettersLeft])))
+						(!bPauseOnlyIfWhitespaceFollowsSentenceTerminator || FTextChar::IsWhitespace(Segment.Text[LettersLeft])))
 					{
 						PauseTime = PauseTimeAtSentenceTerminators;
 					}
