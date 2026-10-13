@@ -138,7 +138,11 @@ void UStevesGameSubsystem::EnhancedInputActionTriggered(const FInputActionInstan
 
 void UStevesGameSubsystem::InitTheme()
 {
-    DefaultUiTheme = LoadObject<UUiTheme>(nullptr, *DefaultUiThemePath, nullptr);
+    // A project that sets no DefaultUiThemePath uses no theme; loading an empty path only logs "Failed to find object".
+    if (!DefaultUiThemePath.IsEmpty())
+    {
+        DefaultUiTheme = LoadObject<UUiTheme>(nullptr, *DefaultUiThemePath, nullptr);
+    }
 }
 
 
